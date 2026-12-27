@@ -34,3 +34,15 @@ npm start
 
 Open `http://localhost:3000`. The Node server uses port 3000 by default. Set `PORT` to use a different port.
 
+## GitHub Pages
+
+The deployment workflow runs on pushes to `main` or manually from the Actions tab. It builds the app, runs unit tests, and deploys to GitHub Pages only after both checks pass. In the repository's **Settings > Pages**, select **GitHub Actions** as the source.
+
+The Pages build bundles validated public catalogs as static JSON files; it does not run the Node server. Catalog changes are published with the next deployment. Local development and production commands above continue to use Node.
+
+To build and preview the Pages version locally:
+
+```sh
+npm run build:pages
+npm run preview -- --mode pages
+```

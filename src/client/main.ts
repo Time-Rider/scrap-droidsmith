@@ -158,7 +158,7 @@ function renderPlayground(catalog: PartsCatalog, archetypes: ArchetypeCatalog): 
   appRoot.innerHTML = `
     <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="Scrap-Droidsmith home">
+        <a class="brand" href="${escapeHtml(import.meta.env.BASE_URL)}" aria-label="Scrap-Droidsmith home">
           <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="brand-copy"><strong>SCRAP<span>•</span>DROIDSMITH</strong><small>FIELD WORKBENCH / OUTER RIM</small></span>
         </a>
@@ -367,9 +367,11 @@ function renderPlayground(catalog: PartsCatalog, archetypes: ArchetypeCatalog): 
 
 async function loadCatalog(): Promise<void> {
   try {
+    const source = import.meta.env.MODE === "pages" ? `${import.meta.env.BASE_URL}api/` : "/api/";
+    const extension = import.meta.env.MODE === "pages" ? ".json" : "";
     const [response, archetypesResponse] = await Promise.all([
-      fetch("/api/catalog"),
-      fetch("/api/archetypes"),
+      fetch(`${source}catalog${extension}`),
+      fetch(`${source}archetypes${extension}`),
     ]);
     if (!response.ok || !archetypesResponse.ok) {
       throw new Error(`Reference library request failed: catalog ${response.status}, archetypes ${archetypesResponse.status}`);
@@ -391,7 +393,7 @@ async function loadCatalog(): Promise<void> {
       <main class="load-error">
         <span>REFERENCE LIBRARY OFFLINE</span>
         <h1>Can't reach the salvage ledger.</h1>
-        <p>Make sure the Scrap-Droidsmith server is running, then reload this page.</p>
+        <p>${import.meta.env.MODE === "pages" ? "The reference catalogs could not be loaded. Reload this page or check the deployment." : "Make sure the Scrap-Droidsmith server is running, then reload this page."}</p>
         <button type="button" onclick="window.location.reload()">Try again</button>
       </main>`;
   }

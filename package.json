@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "concurrently -k \"tsx watch src/server/index.ts\" \"vite --host 0.0.0.0\"",
     "build": "tsc -p tsconfig.server.json && tsc --noEmit -p tsconfig.client.json && vite build",
+    "build:pages": "npm run build -- --mode pages --base=./",
+    "preview": "vite preview",
     "start": "node dist/server/server/index.js",
     "test": "node --test",
     "check": "tsc --noEmit -p tsconfig.server.json && tsc --noEmit -p tsconfig.client.json"
