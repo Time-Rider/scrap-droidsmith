@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "archetypes": [
+    {
+      "id": "astromech",
+      "name": "Astromech",
+      "role": "Starfighter maintenance",
+      "description": "A compact repair companion that diagnoses starship faults, interfaces with computers, and services tight maintenance spaces.",
+      "examples": ["R2-D2", "R4-P17"],
+      "glyph": { "paths": ["M14 19a10 10 0 0 1 20 0v19H14z", "M14 20h20M20 27h8v6h-8z", "M10 24H6v17h9m23-17h4v17h-9", "M24 13h3"] },
+      "characteristics": ["Repair", "Computer interfacing", "Compact"],
+      "requirements": [
+        "Compact, starfighter-compatible chassis with a valid locomotion set.",
+        "Repair tools, computer interfacing, and local navigation sensing.",
+        "A power source sufficient for the selected utility modules."
+      ],
+      "coreSuggestions": [
+        "Compact body with room for retractable repair tools.",
+        "Computer-interface connector and general-purpose repair attachments.",
+        "Lightweight locomotion and a power source matched to the tools."
+      ],
+      "options": [
+        "Domed or tapered sensor housing.",
+        "Diagnostic instruments or a small message projector.",
+        "Light cutting or self-defense equipment when space permits."
+      ],
+      "avoid": [
+        "Heavy weapon mounts, bulky cargo-lifting forks, and oversized armor.",
+        "Extra equipment that prevents fitting a maintenance bay or exceeds the available ports."
+      ],
+      "compatibilityNotes": [
+        "Hands and a humanoid head are not required when integrated tools provide the repair function.",
+        "Use one compatible head and a complete locomotion set; a packaged tripod already includes its three feet.",
+        "Repair and light security functions can coexist. A barrel-shaped body can also support another role when its equipment changes; the shape alone does not determine purpose."
+      ]
+    },
+    {
+      "id": "protocol",
+      "name": "Protocol",
+      "role": "Translation and diplomacy",
+      "description": "A humanoid interpreter and etiquette specialist focused on communication, record keeping, and social interaction rather than combat.",
+      "examples": ["C-3PO", "TC-14"],
+      "glyph": { "paths": ["M15 7h18l3 11-5 13H17l-5-13z", "M17 16h4m6 0h4m-11 9h8", "M20 31v4h8v-4M10 42l4-7h20l4 7"] },
+      "characteristics": ["Communication", "Translation", "Social interaction"],
+      "requirements": [
+        "Humanoid chassis and head, with a complete walking or other supported locomotion assembly.",
+        "Speech synthesis, language processing, and sufficient language and etiquette storage.",
+        "Advanced visual and audio sensors, plus adequate module power."
+      ],
+      "coreSuggestions": [
+        "Upright humanoid body and an expressive sensor housing.",
+        "Speech and translation modules with expanded information storage.",
+        "Detailed vision and directional listening capabilities."
+      ],
+      "options": [
+        "Dexterous hands for interacting with everyday controls.",
+        "Light cosmetic coverings or a visual communication display.",
+        "A slender or more robust humanoid frame, depending on the intended setting."
+      ],
+      "avoid": [
+        "Weapon packages and combat-focused equipment.",
+        "Heavy lifting attachments that displace communication modules."
+      ],
+      "compatibilityNotes": [
+        "Body appearance does not reserve a frame for this role; communication capabilities define the function.",
+        "This project's protocol role excludes armament and battle-role hybrids, rather than restricting which chassis names can be used.",
+        "Check equipment capacity carefully: memory, language processing, and both advanced sensor modules compete for space."
+      ]
+    },
+    {
+      "id": "heavy-assault",
+      "name": "Heavy Assault",
+      "role": "Battle / armored firepower",
+      "description": "A ground-based battle droid that trades speed for substantial protection and powerful armament. Heavy armor must be matched by effective firepower.",
+      "examples": ["B2 super battle droid"],
+      "glyph": { "paths": ["M8 14l9-5h14l9 5-4 25H12z", "M18 10V5h12v5M15 19h18v9H15z", "M7 17H3v16h7m31-16h4v16h-7", "M17 39v5m14-5v5"] },
+      "characteristics": ["Combat", "Heavy armor", "Firepower", "Ground mobility"],
+      "requirements": [
+        "Large or explicitly heavy-rated chassis with reinforced mounting capacity.",
+        "Advanced visual sensors, heavy armor, and at least one powerful weapon.",
+        "Ground locomotion capable of supporting the full mass and enough reactor power for the loadout."
+      ],
+      "coreSuggestions": [
+        "Reinforced body with heavy-rated equipment mounts.",
+        "Substantial protection paired with high-output armament.",
+        "Load-bearing ground mobility and a high-capacity power supply."
+      ],
+      "options": [
+        "Walking limbs or heavy tracks appropriate to the terrain.",
+        "Additional shielding when power and mounting capacity permit.",
+        "Specialized anti-armor or sustained-fire equipment."
+      ],
+      "avoid": [
+        "Under-rated frames and lightweight lift systems.",
+        "Weak armament paired with a slow, heavily armored body."
+      ],
+      "compatibilityNotes": [
+        "Select a suitable weapon loadout rather than every weapon type. Shield and armor choices must still fit the chassis.",
+        "This is a ground-focused archetype. Heavy weapons can conflict with flight restrictions and available lift.",
+        "A slow, heavily armored frame with only weak armament does not satisfy this battle preset."
+      ]
+    },
+    {
+      "id": "fast-skirmisher",
+      "name": "Fast Skirmisher / Aerial",
+      "role": "Battle / speed and mobility",
+      "description": "A lightly protected combat droid that relies on rapid movement or flight instead of carrying the heaviest armor and weapons.",
+      "examples": ["B1 battle droid with a flight pack"],
+      "glyph": { "paths": ["M19 11h10v22H19zM21 5h6v6", "M19 18L6 10v17l13 3m10-12l13-8v17l-13 3", "M16 36l-4 7m12-7v9m8-9l4 7"] },
+      "characteristics": ["Combat", "High mobility", "Flight option", "Lightweight"],
+      "requirements": [
+        "Light or medium chassis, advanced visual sensors, and at least one light weapon.",
+        "High ground speed or a flight module, with light protection.",
+        "For flight, total lift must cover the complete build mass, including propulsion and power modules."
+      ],
+      "coreSuggestions": [
+        "Low-mass body with responsive target sensing.",
+        "Light armament and minimal protective coverings.",
+        "Fast ground mobility or a suitably rated flight system."
+      ],
+      "options": [
+        "Wheeled or articulated ground movement.",
+        "Flight stabilization and controlled-descent equipment.",
+        "Compact integrated weapon mounts that leave other attachments usable."
+      ],
+      "avoid": [
+        "Heavy cannons, thick armor, and bulky industrial tracks.",
+        "Cargo forks or other equipment that consumes the mobility budget without supporting the role."
+      ],
+      "compatibilityNotes": [
+        "Choose fast ground locomotion or an aerial loadout; these are design suggestions, not a prevalidated complete build.",
+        "A repulsorlift provides hovering, not necessarily flight. Stabilizer fins provide no lift by themselves.",
+        "Adding even light modules may exceed lift or power capacity. Reduce the loadout or select a suitable frame and lift system."
+      ]
+    },
+    {
+      "id": "balanced-infantry",
+      "name": "Balanced Infantry",
+      "role": "Battle / all-round combat",
+      "description": "A general-purpose ground combat droid that balances mobility, protection, and firepower without specializing in extreme armor or speed.",
+      "examples": ["B1 battle droid"],
+      "glyph": { "paths": ["M18 5h12v9H18zM14 18h20v17H14z", "M20 14v4m8-4v4M9 19v13m30-13v13", "M18 35v9m12-9v9M20 25h8"] },
+      "characteristics": ["Combat", "Ground mobility", "Protection"],
+      "requirements": [
+        "A chassis with a complete ground locomotion assembly and enough capacity for a balanced loadout.",
+        "Advanced visual sensors and at least one weapon.",
+        "Moderate speed, armor, and firepower with all mounts and engineering budgets respected."
+      ],
+      "coreSuggestions": [
+        "Moderately protected body with room for weapons and target sensing.",
+        "Ground locomotion that stays mobile under the selected load.",
+        "Armament and reactor capacity suited to sustained general-purpose operation."
+      ],
+      "options": [
+        "Humanoid, cylindrical, or other mechanically suitable body forms.",
+        "Small shields or interchangeable weapon modules.",
+        "Manipulators when the chosen equipment needs hand mounts."
+      ],
+      "avoid": [
+        "Extreme armor or weapon loads that sacrifice all mobility.",
+        "Shield-only loadouts without an effective weapon."
+      ],
+      "compatibilityNotes": [
+        "Choose protection according to the whole build rather than stacking every available armor type.",
+        "A shield does not replace the required weapon, and its power draw leaves less capacity for other equipment.",
+        "A compact cylindrical frame is not reserved for repairs; changing its sensors and equipment may make it suitable for a combat role.",
+        "Battle balance is a design guideline here; numeric speed, armor, and firepower thresholds are not enforced yet."
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "role": "Patrol and protection",
+      "description": "A watchful patrol droid that identifies intruders and protects a location or companion, with optional non-lethal response equipment.",
+      "examples": ["KX-series security droid"],
+      "glyph": { "paths": ["M24 5l16 7v12q-3 12-16 19Q11 36 8 24V12z", "M13 23q11-12 22 0-11 12-22 0z", "M24 19a4 4 0 1 0 0 8a4 4 0 1 0 0-8z"] },
+      "characteristics": ["Sensing", "Protection", "Communication", "Ground mobility"],
+      "requirements": [
+        "Chassis with appropriate patrol locomotion and reliable visual and audio awareness.",
+        "Advanced visual sensing for identifying and following targets.",
+        "Room and power for any defensive or response equipment selected."
+      ],
+      "coreSuggestions": [
+        "A body and movement system suitable for the patrol area.",
+        "Detailed visual sensing and directional listening.",
+        "Power and mounting capacity for the intended response equipment."
+      ],
+      "options": [
+        "Non-lethal restraint or stun equipment.",
+        "Light defensive weapons, modest protection, or compact shielding.",
+        "Additional detection capabilities or repair tools for a mixed-purpose build."
+      ],
+      "avoid": [
+        "Oversized weapons and handling attachments that obstruct patrol movement.",
+        "Heavy protection on a frame unable to carry it."
+      ],
+      "compatibilityNotes": [
+        "Non-lethal gear is an optional response choice, not a requirement to turn every patrol droid into a battle droid.",
+        "Can form an astromech/security hybrid when the compact frame, core repair tools, and all budgets remain valid.",
+        "Protocol and armed security purposes are not compatible under this project's presets. Weapons using a hand mount need a suitable manipulator, regardless of the frame's appearance."
+      ]
+    },
+    {
+      "id": "labor-pit",
+      "name": "Labor / Pit",
+      "role": "Repair, hauling, and salvage",
+      "description": "A practical service droid configured for a specific job: delicate pit repairs, scrap sorting, cargo handling, or industrial excavation.",
+      "examples": ["DUM-series pit droid", "Binary loadlifter"],
+      "glyph": { "paths": ["M29 6a9 9 0 0 0-10 12L6 31l9 9 13-13A9 9 0 0 0 40 17l-9 5-5-5z", "M11 33l3 3M6 9h8v8H6z"] },
+      "characteristics": ["Repair", "Cargo handling", "Industrial work", "Ground mobility"],
+      "requirements": [
+        "A task-appropriate chassis and complete locomotion assembly.",
+        "At least one useful work capability, such as repair, lifting, sorting, or drilling.",
+        "Mounts, mass capacity, and reactor power appropriate for the selected tools."
+      ],
+      "coreSuggestions": [
+        "Body and manipulators sized for the actual work.",
+        "Basic awareness and at least one useful handling or repair tool.",
+        "A stable movement system and power supply matched to the workload."
+      ],
+      "options": [
+        "Small folding frames and precision grippers for bench repairs.",
+        "Large load-bearing frames, lifting forks, or digging attachments for industrial work.",
+        "Tracks, wheels, or walking limbs suited to the surface."
+      ],
+      "avoid": [
+        "Heavy industrial attachments on small, under-rated bodies.",
+        "Unnecessary combat modules that displace useful work tools."
+      ],
+      "compatibilityNotes": [
+        "Pit repair and heavy hauling are different loadouts. Swap to a large frame before selecting heavy forks, drills, or industrial power modules.",
+        "The suggestions are alternatives across tasks, not one build. Heavy gear cannot simply be added to a small folding frame.",
+        "Wheels and caterpillar treads are mutually exclusive locomotion choices; pick one valid set."
+      ]
+    },
+    {
+      "id": "recon-probe",
+      "name": "Recon / Probe",
+      "role": "Scouting and surveying",
+      "description": "A sensor-focused droid that explores unfamiliar terrain, gathers observations, and reports findings while minimizing its weight and profile.",
+      "examples": ["Viper probe droid", "BD-1"],
+      "glyph": { "paths": ["M12 17q12-15 24 0v13H12z", "M17 23h3m8 0h3M24 8V3", "M16 30l-6 10m14-10v14m8-14l6 10M5 15H2m41 0h3"] },
+      "characteristics": ["Sensing", "Surveying", "Lightweight", "Hovering option"],
+      "requirements": [
+        "A compact survey chassis and a valid ground or hovering mobility system.",
+        "Basic awareness plus a mission sensor such as long-range, thermal, or life-form scanning.",
+        "Sufficient power and, for hovering or flying builds, lift for the entire loaded droid."
+      ],
+      "coreSuggestions": [
+        "Light body with a low profile and space for mission sensors.",
+        "Navigation sensing plus one useful survey capability.",
+        "Efficient ground movement or hovering with enough remaining payload capacity."
+      ],
+      "options": [
+        "Elevated sensor mounts or long-range communication hardware.",
+        "Heat-pattern, biological-signature, or terrain-scanning sensors.",
+        "Fold-out landing supports and environmental sealing."
+      ],
+      "avoid": [
+        "Heavy weapons, thick armor, or cargo-lifting attachments.",
+        "Redundant sensors that exceed power, lift, or mounting capacity."
+      ],
+      "compatibilityNotes": [
+        "Sensor mast, antenna head, and turret are alternative head choices unless a future chassis explicitly supports several.",
+        "Ground scouts need not hover. A flying scout requires flight capability rather than a hover-only repulsor.",
+        "Survey equipment can quickly consume the lift margin. Extra sensors are optional, not an instruction to install them all."
+      ]
+    },
+    {
+      "id": "medical",
+      "name": "Medical",
+      "role": "Patient care and diagnostics",
+      "description": "A dedicated care assistant that monitors patients, supports diagnosis, and handles precision medical instruments in a clinical setting.",
+      "examples": ["2-1B medical droid"],
+      "glyph": { "paths": ["M10 8h28v33H10z", "M21 14h6v7h7v6h-7v7h-6v-7h-7v-6h7z", "M18 4h12M6 14H3v19h3m36-19h3v19h-3"] },
+      "characteristics": ["Medical care", "Precision handling", "Sensing", "Communication"],
+      "requirements": [
+        "Stable positioning and precise, controlled instrument handling.",
+        "Patient-monitoring sensors and medical knowledge processing.",
+        "Reliable communication and sufficient power for the intended clinical equipment."
+      ],
+      "coreSuggestions": [
+        "Steady frame with fine manipulators and accessible instrument mounts.",
+        "Detailed visual and biological monitoring capabilities.",
+        "Speech output and storage for patient information."
+      ],
+      "options": [
+        "Interchangeable instrument attachments for different clinical tasks.",
+        "Additional examination sensors or a diagnostic display.",
+        "Sealed coverings and easily cleaned surfaces."
+      ],
+      "avoid": [
+        "Heavy weapons and bulky industrial tools.",
+        "Unstable locomotion or attachments that obstruct close patient access."
+      ],
+      "compatibilityNotes": [
+        "Precision and patient access matter more than a specific body shape.",
+        "Tool mounts must accommodate the selected instruments without blocking the sensors or other manipulators.",
+        "Additional clinical equipment still consumes power, mass, and mounting capacity."
+      ]
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "role": "Mobile energy supply",
+      "description": "A walking power reserve that recharges vehicles and machinery, bringing energy to places without a convenient fixed supply.",
+      "examples": ["GNK gonk droid"],
+      "glyph": { "paths": ["M12 7h24l3 28H9z", "M15 35v8h6v-8m6 0v8h6v-8", "M25 12l-6 11h10l-6 9M12 7h24"] },
+      "characteristics": ["Power supply", "Ground mobility", "Industrial work"],
+      "requirements": [
+        "Energy storage or generation with capacity beyond the droid's own operating needs.",
+        "Compatible power-transfer connections for the intended machinery.",
+        "Stable, load-bearing locomotion for carrying the energy system."
+      ],
+      "coreSuggestions": [
+        "Sturdy body with a protected energy compartment.",
+        "Power-management equipment and accessible external connectors.",
+        "Simple navigation sensing and dependable ground movement."
+      ],
+      "options": [
+        "Reserve energy storage for extended service periods.",
+        "Connection adapters for different vehicles and workshop equipment.",
+        "Environmental protection for dusty outdoor work."
+      ],
+      "avoid": [
+        "Weapons or auxiliary systems that consume most of the exportable power.",
+        "Light frames or lift systems unable to support the energy payload."
+      ],
+      "compatibilityNotes": [
+        "Reserve operating power for the droid before estimating how much it can supply to other equipment.",
+        "A power source alone does not provide external charging; compatible transfer hardware is also needed.",
+        "Energy capacity, payload mass, and connector support are separate design considerations."
+      ]
+    },
+    {
+      "id": "hospitality",
+      "name": "Hospitality / Service",
+      "role": "Guest assistance and table service",
+      "description": "A customer-facing assistant that takes orders, carries refreshments, and keeps shared spaces ready for visitors.",
+      "examples": ["WA-7"],
+      "glyph": { "paths": ["M16 11a8 8 0 0 1 16 0M12 12h24", "M19 17h10l3 19H16zM20 36v7m8-7v7", "M16 23H6v-5m26 5h10v-5M2 17h9m26 0h9"] },
+      "characteristics": ["Hospitality", "Social interaction", "Cargo handling", "Communication"],
+      "requirements": [
+        "Clear speech, listening, and basic customer-interaction capabilities.",
+        "Stable carrying or handling equipment for service tasks.",
+        "Navigation and obstacle sensing suitable for busy indoor spaces."
+      ],
+      "coreSuggestions": [
+        "Approachable body with an easy-to-hear communication system.",
+        "Light manipulators or a steady carrying surface.",
+        "Responsive movement that keeps carried items stable."
+      ],
+      "options": [
+        "Additional language support for varied visitors.",
+        "Small cleaning attachments or a customer-information display.",
+        "Compact limbs or wheels chosen to suit the room layout."
+      ],
+      "avoid": [
+        "Heavy weapons, exposed industrial attachments, and oversized cargo gear.",
+        "Bulky modules that obstruct narrow aisles or customer access."
+      ],
+      "compatibilityNotes": [
+        "Service and translation capabilities can coexist without prescribing a particular chassis.",
+        "Choose locomotion for the intended environment; a mobile service design is not automatically suitable for rough outdoor terrain.",
+        "Carried items count toward the working payload and must not obstruct sensors."
+      ]
+    },
+    {
+      "id": "messenger",
+      "name": "Messenger / Facility Assistant",
+      "role": "Message delivery and visitor guidance",
+      "description": "A compact facility helper that carries messages, guides visitors through familiar routes, and performs small maintenance tasks.",
+      "examples": ["MSE-6 mouse droid"],
+      "glyph": { "paths": ["M9 20l5-9h20l5 9v14H9z", "M9 20h30M16 11V6h16v5", "M14 34a4 4 0 1 0 0 8a4 4 0 1 0 0-8m20 0a4 4 0 1 0 0 8a4 4 0 1 0 0-8", "M18 26h12"] },
+      "characteristics": ["Delivery", "Navigation", "Compact", "Communication", "Repair"],
+      "requirements": [
+        "Reliable indoor navigation and obstacle awareness.",
+        "Message storage and a way to deliver or signal information.",
+        "A compact movement system suited to corridors and access routes."
+      ],
+      "coreSuggestions": [
+        "Small body with low-power navigation sensors.",
+        "Local communication hardware and route storage.",
+        "Simple ground movement with adequate clearance for the intended facility."
+      ],
+      "options": [
+        "Small repair attachments for routine maintenance.",
+        "Audible guidance signals or a compact information display.",
+        "A protected compartment for lightweight deliveries."
+      ],
+      "avoid": [
+        "Heavy weapons, large lifting arms, and equipment that prevents corridor access.",
+        "Unnecessary payload that reduces range or maneuverability."
+      ],
+      "compatibilityNotes": [
+        "Full speech is optional when beeps, displays, or local data links satisfy the communication task.",
+        "Message delivery and light maintenance can share the same body if tools fit within its budgets.",
+        "A compact frame still needs a complete, stable locomotion set; small size does not waive mechanical checks."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,941 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "humanoid-torso",
+      "name": "Humanoid Torso",
+      "category": "Chassis",
+      "tier": "Medium",
+      "description": "A standard upright frame with room for a head, paired limbs, and modular equipment.",
+      "glyph": { "paths": ["M14 8h20l4 7-4 25H14l-4-25z", "M10 16H5v11h7", "M38 16h5v11h-7", "M19 13h10v7H19z", "M18 26h12"] },
+      "characteristics": { "size": "medium", "massKg": 42, "ports": 8, "form": "humanoid", "compatiblePurposes": ["battle", "protocol", "security", "labor"] }
+    },
+    {
+      "id": "astromech-barrel",
+      "name": "Compact Barrel Chassis",
+      "category": "Chassis",
+      "tier": "Small",
+      "description": "Compact cylindrical body commonly fitted into starfighter maintenance bays.",
+      "glyph": { "paths": ["M12 13l4-5h16l4 5-2 25H14z", "M13 17h22", "M15 30h18", "M19 13v4", "M27 13v4"] },
+      "characteristics": { "size": "small", "massKg": 28, "ports": 5, "form": "barrel", "starfighterCompatible": true }
+    },
+    {
+      "id": "spherical-shell",
+      "name": "Spherical Shell",
+      "category": "Chassis",
+      "tier": "Small",
+      "description": "A balanced rolling chassis with a compact internal equipment bay.",
+      "glyph": { "paths": ["M24 6a18 18 0 1 0 0 36a18 18 0 1 0 0-36z", "M8 24h32", "M14 12l5 7", "M34 12l-5 7", "M17 31h14"] },
+      "characteristics": { "size": "small", "massKg": 35, "ports": 4, "form": "spherical", "rolls": true }
+    },
+    {
+      "id": "compact-probe-hull",
+      "name": "Compact Tapered Hull",
+      "category": "Chassis",
+      "tier": "Small",
+      "description": "A narrow, lightweight frame with mounting space for compact sensor packages.",
+      "glyph": { "paths": ["M24 5l13 13-4 23H15l-4-23z", "M16 19h16", "M19 27h10", "M21 34h6", "M24 5v8"] },
+      "characteristics": { "size": "small", "massKg": 18, "ports": 4, "form": "probe", "stealthProfile": "low" }
+    },
+    {
+      "id": "humanoid-head",
+      "name": "Humanoid Head",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "A recognizable cranial housing for humanoid sensor and processor modules.",
+      "glyph": { "paths": ["M13 9h22l4 9-4 20H13L9 18z", "M15 18h7v5h-7z", "M26 18h7v5h-7z", "M18 31h12", "M24 6v4"] },
+      "characteristics": { "massKg": 9, "ports": 3, "form": "humanoid", "headRequiredFor": ["protocol", "battle"] }
+    },
+    {
+      "id": "dome-head",
+      "name": "Dome Head",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "A low-profile domed sensor housing for barrel and spherical chassis.",
+      "glyph": { "paths": ["M8 31a16 16 0 0 1 32 0z", "M11 31h26", "M19 20l5-7 5 7", "M17 27h3", "M28 27h3"] },
+      "characteristics": { "massKg": 7, "ports": 2, "form": "dome", "compatibleChassis": ["astromech-barrel", "spherical-shell"] }
+    },
+    {
+      "id": "sensor-turret",
+      "name": "Sensor Turret",
+      "category": "Head / Sensor Pod",
+      "tier": "Tiny",
+      "description": "A compact swiveling mount for a focused sensor cluster.",
+      "glyph": { "paths": ["M12 34h24", "M17 34V25h14v9", "M24 25V17", "M16 11h16l3 6H13z", "M20 15h8"] },
+      "characteristics": { "massKg": 4, "ports": 1, "rotationDegrees": 360, "mount": "universal" }
+    },
+    {
+      "id": "bipedal-legs",
+      "name": "Bipedal Leg Pair",
+      "category": "Locomotion",
+      "tier": "Medium",
+      "description": "A matched pair of articulated legs for stable walking over uneven ground.",
+      "glyph": { "paths": ["M12 8h9v14l-4 5v12h-7V24l2-5z", "M27 8h9v11l2 5v15h-7V27l-4-5z", "M12 39h9", "M27 39h11"] },
+      "characteristics": { "massKg": 22, "ports": 2, "speed": 5, "terrain": ["rough", "flat"], "pairCount": 2 }
+    },
+    {
+      "id": "wheels",
+      "name": "Drive Wheel Pair",
+      "category": "Locomotion",
+      "tier": "Small",
+      "description": "Two powered wheels for swift travel across firm ground.",
+      "glyph": { "paths": ["M14 24a8 11 0 1 0 0 0.1z", "M34 24a8 11 0 1 0 0 0.1z", "M14 17v14", "M34 17v14", "M22 24h4"] },
+      "characteristics": { "massKg": 12, "ports": 2, "speed": 8, "terrain": ["flat", "firm"], "pairCount": 2, "exclusiveWith": ["caterpillar-treads"] }
+    },
+    {
+      "id": "caterpillar-treads",
+      "name": "Caterpillar Treads",
+      "category": "Locomotion",
+      "tier": "Medium",
+      "description": "A rugged tread assembly for hauling loads over sand and debris.",
+      "glyph": { "paths": ["M10 14h28v21H10z", "M15 18h18v13H15z", "M18 14v-3h12v3", "M14 38h4", "M30 38h4"] },
+      "characteristics": { "massKg": 29, "ports": 2, "speed": 3, "terrain": ["sand", "rough"], "exclusiveWith": ["wheels"] }
+    },
+    {
+      "id": "spider-legs",
+      "name": "Spider Leg Set",
+      "category": "Locomotion",
+      "tier": "Medium",
+      "description": "Four multi-jointed legs built for climbing and navigating broken terrain.",
+      "glyph": { "paths": ["M19 17h10l4 9-4 7H19l-4-7z", "M16 21l-7-7-4 2", "M14 27H6l-2 6", "M32 21l7-7 4 2", "M34 27h8l2 6"] },
+      "characteristics": { "massKg": 24, "ports": 4, "speed": 4, "terrain": ["rough", "climbing"], "minimumSet": 4 }
+    },
+    {
+      "id": "repulsorlifts",
+      "name": "Repulsorlift Array",
+      "category": "Propulsion",
+      "tier": "Medium",
+      "description": "A quiet lift system for hovering above the ground without a winged frame.",
+      "glyph": { "paths": ["M10 13h28l-4 12H14z", "M15 30l-3 7", "M24 30v9", "M33 30l3 7", "M17 18h14"] },
+      "characteristics": { "massKg": 16, "ports": 2, "liftKg": 100, "powerDraw": 18, "capabilities": ["hovering"], "compatibleWith": ["wheels"] }
+    },
+    {
+      "id": "jetpack",
+      "name": "Reactive Jetpack",
+      "category": "Propulsion",
+      "tier": "Large / Heavy",
+      "description": "A powerful thrust pack that enables flight but adds considerable weight.",
+      "glyph": { "paths": ["M14 9h20v23H14z", "M18 9V5h12v4", "M18 32l-3 8", "M24 32v10", "M30 32l3 8", "M19 16h10"] },
+      "characteristics": { "massKg": 38, "ports": 2, "liftKg": 85, "powerDraw": 32, "capabilities": ["flight"], "sizeRequirement": "large" }
+    },
+    {
+      "id": "humanoid-arms",
+      "name": "Humanoid Arm Pair",
+      "category": "Manipulator",
+      "tier": "Small",
+      "description": "Two articulated arms with standard wrists for tools and light weapons.",
+      "glyph": { "paths": ["M13 9h7v12l-5 7v8h-6v-9l4-8z", "M28 9h7v10l4 8v9h-6v-8l-5-7z", "M9 36h6", "M33 36h6"] },
+      "characteristics": { "massKg": 14, "ports": 2, "manipulation": 4, "pairCount": 2, "endpoints": ["standard-wrist"] }
+    },
+    {
+      "id": "heavy-claw",
+      "name": "Heavy Cargo Claw",
+      "category": "Manipulator",
+      "tier": "Large / Heavy",
+      "description": "A reinforced gripping claw for lifting scrap and industrial components.",
+      "glyph": { "paths": ["M20 8h8v18h-8z", "M20 24l-8 7 4 8 8-6", "M28 24l8 7-4 8-8-6", "M21 14h6", "M17 34l4-3"] },
+      "characteristics": { "massKg": 31, "ports": 1, "manipulation": 9, "powerDraw": 6, "sizeRequirement": "large" }
+    },
+    {
+      "id": "utility-pinchers",
+      "name": "Utility Pinchers",
+      "category": "Manipulator",
+      "tier": "Tiny",
+      "description": "Small precision grippers for handling fasteners and delicate components.",
+      "glyph": { "paths": ["M21 8h6v17h-6z", "M21 25l-9 11 4 3 8-9", "M27 25l9 11-4 3-8-9", "M20 14h8"] },
+      "characteristics": { "massKg": 2, "ports": 1, "manipulation": 2, "mount": "universal" }
+    },
+    {
+      "id": "astromech-multitool",
+      "name": "Retractable Multitool",
+      "category": "Equipment",
+      "tier": "Tiny",
+      "description": "A compact utility toolset for maintenance, repairs, and starfighter service.",
+      "glyph": { "paths": ["M24 8v32", "M13 13l22 22", "M35 13L13 35", "M18 8h12", "M19 40h10"] },
+      "characteristics": { "massKg": 2, "powerDraw": 1, "capabilities": ["repair", "welding"], "mount": "universal", "purposeTags": ["astromech", "labor"] }
+    },
+    {
+      "id": "arc-welder",
+      "name": "Arc Welder",
+      "category": "Equipment",
+      "tier": "Small",
+      "description": "A focused welding tool for fusing metal and patching damaged hulls.",
+      "glyph": { "paths": ["M12 14h18l6 6-6 6H12z", "M12 20H7v8h10", "M20 26l-4 9", "M27 26l-1 12", "M34 26l4 8"] },
+      "characteristics": { "massKg": 6, "powerDraw": 7, "capabilities": ["welding", "repair"], "mount": "standard" }
+    },
+    {
+      "id": "scomp-link",
+      "name": "Scomp Link",
+      "category": "Equipment",
+      "tier": "Tiny",
+      "description": "A universal data interface for slicing into compatible terminals and systems.",
+      "glyph": { "paths": ["M12 14h24v21H12z", "M17 19h14v11H17z", "M20 23h2", "M26 23h2", "M22 35v5h4v-5"] },
+      "characteristics": { "massKg": 1, "powerDraw": 1, "capabilities": ["hacking", "data-link"], "mount": "universal" }
+    },
+    {
+      "id": "vocabulator",
+      "name": "Vocabulator",
+      "category": "Equipment",
+      "tier": "Tiny",
+      "description": "A speech synthesizer for clear verbal communication and translation.",
+      "glyph": { "paths": ["M12 20h6l8-7v22l-8-7h-6z", "M30 20q8 4 0 8", "M33 15q13 9 0 18"] },
+      "characteristics": { "massKg": 1, "powerDraw": 1, "capabilities": ["speech", "translation"], "mount": "universal", "purposeTags": ["protocol"] }
+    },
+    {
+      "id": "extended-memory",
+      "name": "Extended Memory Core",
+      "category": "Equipment",
+      "tier": "Small",
+      "description": "An expanded data core for storing languages, records, and technical archives.",
+      "glyph": { "paths": ["M12 10h24v28H12z", "M17 16h14", "M17 22h14", "M17 28h8", "M17 33h11"] },
+      "characteristics": { "massKg": 5, "powerDraw": 3, "storageTb": 12, "mount": "standard", "purposeTags": ["protocol"] }
+    },
+    {
+      "id": "basic-sensor",
+      "name": "Basic Sensor Suite",
+      "category": "Equipment",
+      "tier": "Tiny",
+      "description": "A practical sensor package for routine navigation and nearby awareness.",
+      "glyph": { "paths": ["M24 8a16 16 0 1 0 0 0.1z", "M24 24l10-9", "M14 29a11 11 0 0 1 20 0", "M21 24h6"] },
+      "characteristics": { "massKg": 2, "powerDraw": 1, "rangeM": 100, "capabilities": ["visual", "proximity"], "mount": "universal" }
+    },
+    {
+      "id": "advanced-visual-sensor",
+      "name": "Advanced Visual Sensor",
+      "category": "Equipment",
+      "tier": "Small",
+      "description": "A high-resolution optical unit with enhanced target and low-light analysis.",
+      "glyph": { "paths": ["M5 24q19-20 38 0-19 20-38 0z", "M24 17a7 7 0 1 0 0 14a7 7 0 1 0 0-14z", "M24 21v6", "M21 24h6"] },
+      "characteristics": { "massKg": 4, "powerDraw": 3, "rangeM": 1200, "capabilities": ["visual", "targeting", "low-light"], "mount": "standard" }
+    },
+    {
+      "id": "advanced-audio-sensor",
+      "name": "Advanced Audio Sensor",
+      "category": "Equipment",
+      "tier": "Small",
+      "description": "A sensitive audio array for speech recognition and directional listening.",
+      "glyph": { "paths": ["M24 9v30", "M17 15v18", "M10 20v8", "M31 15v18", "M38 20v8", "M17 24h14"] },
+      "characteristics": { "massKg": 3, "powerDraw": 2, "rangeM": 500, "capabilities": ["audio", "translation"], "mount": "standard" }
+    },
+    {
+      "id": "light-laser",
+      "name": "Light Laser",
+      "category": "Armament",
+      "tier": "Small",
+      "description": "A compact laser useful for self-defense or precision cutting.",
+      "glyph": { "paths": ["M8 19h24l8 5-8 5H8z", "M8 19l-4 5 4 5", "M16 19v10", "M32 21h5"] },
+      "characteristics": { "massKg": 8, "powerDraw": 8, "firepower": 3, "capabilities": ["anti-personnel", "cutting"], "mount": "standard" }
+    },
+    {
+      "id": "heavy-blaster",
+      "name": "Heavy Blaster",
+      "category": "Armament",
+      "tier": "Medium",
+      "description": "A high-output blaster for droids built to hold a combat line.",
+      "glyph": { "paths": ["M6 18h29l7 6-7 6H6z", "M13 18v12", "M20 18v-5h8v5", "M35 20h4", "M11 30v5h8"] },
+      "characteristics": { "massKg": 24, "powerDraw": 20, "firepower": 8, "capabilities": ["anti-personnel"], "mount": "heavy-rated" }
+    },
+    {
+      "id": "heavy-cannon",
+      "name": "Heavy Cannon",
+      "category": "Armament",
+      "tier": "Large / Heavy",
+      "description": "An oversized cannon with extreme recoil and a substantial power draw.",
+      "glyph": { "paths": ["M5 18h28l10 6-10 6H5z", "M5 18l-2 6 2 6", "M14 18v12", "M22 18v-5h9v5", "M24 30v6h9"] },
+      "characteristics": { "massKg": 48, "powerDraw": 35, "firepower": 10, "capabilities": ["anti-armor"], "sizeRequirement": "large", "incompatibleWith": ["flight"] }
+    },
+    {
+      "id": "rocket-launcher",
+      "name": "Rocket Launcher",
+      "category": "Armament",
+      "tier": "Large / Heavy",
+      "description": "A heavy ordnance rack for long-range anti-armor engagements.",
+      "glyph": { "paths": ["M10 16h23v16H10z", "M33 19l9 5-9 5", "M14 20h14", "M14 25h14", "M14 30h14"] },
+      "characteristics": { "massKg": 36, "powerDraw": 26, "firepower": 9, "capabilities": ["anti-armor", "long-range"], "sizeRequirement": "large" }
+    },
+    {
+      "id": "stun-baton",
+      "name": "Stun Baton",
+      "category": "Armament",
+      "tier": "Small",
+      "description": "A close-range non-lethal weapon with a low-power contact emitter.",
+      "glyph": { "paths": ["M12 34l20-20", "M27 10l7 7", "M9 35l-2 5 5-2", "M17 29l4 4", "M24 22l4 4"] },
+      "characteristics": { "massKg": 3, "powerDraw": 2, "firepower": 2, "capabilities": ["stun", "anti-personnel"], "mount": "hand" }
+    },
+    {
+      "id": "light-plating",
+      "name": "Light Plating",
+      "category": "Defense",
+      "tier": "Small",
+      "description": "A modest protective shell that preserves mobility.",
+      "glyph": { "paths": ["M24 6l15 6v11q-2 12-15 19Q11 35 9 23V12z", "M24 13v21", "M16 21h16"] },
+      "characteristics": { "massKg": 12, "armor": 3, "speedPenalty": 0, "mount": "standard" }
+    },
+    {
+      "id": "heavy-armor",
+      "name": "Heavy Armor",
+      "category": "Defense",
+      "tier": "Large / Heavy",
+      "description": "Layered armor for surviving direct fire at the cost of speed and mass.",
+      "glyph": { "paths": ["M24 5l17 7v12q-3 13-17 20Q10 37 7 24V12z", "M14 17h20v13H14z", "M24 17v13", "M9 14l7 5", "M39 14l-7 5"] },
+      "characteristics": { "massKg": 40, "armor": 9, "speedPenalty": 3, "mount": "heavy", "sizeRequirement": "large" }
+    },
+    {
+      "id": "deflector-shield",
+      "name": "Deflector Shield Generator",
+      "category": "Defense",
+      "tier": "Medium",
+      "description": "A powered shield projector that consumes space and reactor capacity.",
+      "glyph": { "paths": ["M24 6l16 7v10q-2 12-16 19Q10 35 8 23V13z", "M15 18q9-9 18 0", "M13 24q11-7 22 0", "M17 30q7-4 14 0"] },
+      "characteristics": { "massKg": 20, "armor": 6, "powerDraw": 18, "weaponPortsConsumed": 1, "mount": "standard" }
+    },
+    {
+      "id": "pit-droid-frame",
+      "name": "Folding Service Frame",
+      "category": "Chassis",
+      "tier": "Small",
+      "description": "A folding service frame for squeezing between engines and crowded repair benches.",
+      "glyph": { "paths": ["M18 10h12l4 14-10 14-10-14z", "M18 18h12", "M20 30l4-6 4 6"] },
+      "characteristics": { "size": "small", "massKg": 14, "ports": 5, "form": "humanoid", "foldable": true, "compatiblePurposes": ["labor", "astromech"] }
+    },
+    {
+      "id": "heavy-loader-frame",
+      "name": "Heavy Loader Frame",
+      "category": "Chassis",
+      "tier": "Large / Heavy",
+      "description": "A broad industrial frame with reinforced mounts for cargo claws and lifting arms.",
+      "glyph": { "paths": ["M10 10h28v29H10z", "M15 15h18v9H15z", "M16 30h16", "M5 18h5m28 0h5"] },
+      "characteristics": { "size": "large", "massKg": 95, "ports": 12, "form": "industrial", "heavyRated": true, "compatiblePurposes": ["labor"] }
+    },
+    {
+      "id": "scout-spindle-hull",
+      "name": "Lightweight Spindle Hull",
+      "category": "Chassis",
+      "tier": "Small",
+      "description": "A tapered hull with a low silhouette and minimal external bulk.",
+      "glyph": { "paths": ["M24 5l9 15-3 20H18l-3-20z", "M20 18h8", "M21 27h6", "M24 34v4"] },
+      "characteristics": { "size": "small", "massKg": 12, "ports": 3, "form": "probe", "stealthProfile": "low", "compatiblePurposes": ["recon"] }
+    },
+    {
+      "id": "security-patrol-torso",
+      "name": "Reinforced Humanoid Torso",
+      "category": "Chassis",
+      "tier": "Medium",
+      "description": "A durable upright chassis with protected sensor routing and standard limb mounts.",
+      "glyph": { "paths": ["M12 9h24l3 13-7 18H16L9 22z", "M17 15h14v8H17z", "M18 29h12", "M24 29v6"] },
+      "characteristics": { "size": "medium", "massKg": 48, "ports": 8, "form": "humanoid", "armor": 2, "compatiblePurposes": ["security", "battle"] }
+    },
+    {
+      "id": "protocol-slender-frame",
+      "name": "Slender Humanoid Frame",
+      "category": "Chassis",
+      "tier": "Medium",
+      "description": "A refined humanoid body with dedicated bays for communication hardware.",
+      "glyph": { "paths": ["M16 8h16l3 10-6 21H19l-6-21z", "M18 15h12", "M20 24h8", "M24 8v7"] },
+      "characteristics": { "size": "medium", "massKg": 31, "ports": 7, "form": "humanoid", "compatiblePurposes": ["protocol"], "equipmentPorts": 4 }
+    },
+    {
+      "id": "heavy-assault-chassis",
+      "name": "Heavy Reinforced Chassis",
+      "category": "Chassis",
+      "tier": "Large / Heavy",
+      "description": "A reinforced body with heavy-rated mounts that prioritizes load capacity over agile movement.",
+      "glyph": { "paths": ["M8 12l8-6h16l8 6-4 28H12z", "M14 16h20v10H14z", "M18 33h12", "M24 16v10"] },
+      "characteristics": { "size": "large", "massKg": 110, "ports": 12, "form": "humanoid", "heavyRated": true, "speedPenalty": 2, "compatiblePurposes": ["battle"] }
+    },
+    {
+      "id": "aquatic-survey-hull",
+      "name": "Aquatic Survey Hull",
+      "category": "Chassis",
+      "tier": "Medium",
+      "description": "A sealed survey body for submerged exploration and flooded maintenance tunnels.",
+      "glyph": { "paths": ["M8 24q0-13 16-13t16 13q0 13-16 13T8 24z", "M16 19h16v10H16z", "M24 11v-5", "M24 37v5"] },
+      "characteristics": { "size": "medium", "massKg": 46, "ports": 6, "form": "submersible", "waterproof": true, "compatiblePurposes": ["recon", "labor"] }
+    },
+    {
+      "id": "medical-service-torso",
+      "name": "Medical Service Torso",
+      "category": "Chassis",
+      "tier": "Medium",
+      "description": "A steady service frame with accessible bays for precision instruments.",
+      "glyph": { "paths": ["M14 9h20l3 12-5 18H16l-5-18z", "M24 15v12", "M18 21h12", "M19 33h10"] },
+      "characteristics": { "size": "medium", "massKg": 34, "ports": 9, "form": "humanoid", "equipmentPorts": 5, "compatiblePurposes": ["labor", "protocol"] }
+    },
+    {
+      "id": "cargo-crawler-body",
+      "name": "Cargo Crawler Body",
+      "category": "Chassis",
+      "tier": "Large / Heavy",
+      "description": "A low cargo platform for carrying bulky salvage across a workshop or scrapyard.",
+      "glyph": { "paths": ["M6 17h36v18H6z", "M11 17v-6h26v6", "M12 24h24", "M15 35v6m18-6v6"] },
+      "characteristics": { "size": "large", "massKg": 82, "ports": 10, "form": "platform", "heavyRated": true, "cargoCapacityKg": 250 }
+    },
+    {
+      "id": "pit-droid-dish-head",
+      "name": "Dish Sensor Head",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "A broad dish housing that shields a central photoreceptor from debris.",
+      "glyph": { "paths": ["M5 22q19-22 38 0z", "M17 22v10h14V22", "M21 27h6", "M24 32v8"] },
+      "characteristics": { "massKg": 4, "ports": 1, "form": "dish", "purposeTags": ["labor"], "rotationDegrees": 180 }
+    },
+    {
+      "id": "armored-command-head",
+      "name": "Armored Command Head",
+      "category": "Head / Sensor Pod",
+      "tier": "Medium",
+      "description": "A protected cranial housing with extra space for tactical sensor modules.",
+      "glyph": { "paths": ["M12 10l12-5 12 5 3 21-9 9H18l-9-9z", "M15 18h18v6H15z", "M19 32h10"] },
+      "characteristics": { "massKg": 15, "ports": 4, "form": "humanoid", "armor": 3, "purposeTags": ["battle", "security"] }
+    },
+    {
+      "id": "panoramic-sensor-ring",
+      "name": "Panoramic Sensor Ring",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "A ring-shaped housing that accommodates sensors facing in every direction.",
+      "glyph": { "paths": ["M8 16h32v16H8z", "M8 24h32", "M15 16v16m9-16v16m9-16v16", "M19 32v6h10v-6"] },
+      "characteristics": { "massKg": 6, "ports": 4, "form": "ring", "coverageDegrees": 360, "purposeTags": ["recon", "security"] }
+    },
+    {
+      "id": "telescoping-sensor-mast",
+      "name": "Telescoping Sensor Mast",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "An extendable sensor mount for looking over rubble and low cover.",
+      "glyph": { "paths": ["M15 8h18v10H15z", "M21 18v12h6V18", "M19 30v10h10V30", "M20 13h8"] },
+      "characteristics": { "massKg": 5, "ports": 2, "form": "mast", "extensionM": 1.5, "purposeTags": ["recon"] }
+    },
+    {
+      "id": "astromech-conical-head",
+      "name": "Conical Sensor Head",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "A tapered head with an angled face for utility displays and sensor apertures.",
+      "glyph": { "paths": ["M17 8h14l8 27H9z", "M13 25h22", "M21 16h6v5h-6z", "M9 35h30"] },
+      "characteristics": { "massKg": 6, "ports": 2, "form": "cone", "compatibleChassis": ["astromech-barrel"], "rotationDegrees": 360 }
+    },
+    {
+      "id": "retractable-scout-pod",
+      "name": "Retractable Sensor Pod",
+      "category": "Head / Sensor Pod",
+      "tier": "Tiny",
+      "description": "A miniature sensor housing that retracts into its mount for protection.",
+      "glyph": { "paths": ["M16 12h16v17H16z", "M12 29h24v10H12z", "M20 18h8", "M24 29v10"] },
+      "characteristics": { "massKg": 2, "ports": 1, "form": "retractable-pod", "retractable": true, "mount": "universal" }
+    },
+    {
+      "id": "diplomatic-faceplate",
+      "name": "Expressive Faceplate Head",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "An expressive humanoid head housing built around clear audiovisual interaction.",
+      "glyph": { "paths": ["M15 7h18l5 13-5 18H15l-5-18z", "M16 19h5m6 0h5", "M24 20v7", "M19 32h10"] },
+      "characteristics": { "massKg": 7, "ports": 3, "form": "humanoid", "purposeTags": ["protocol"], "expressionActuators": true }
+    },
+    {
+      "id": "submersible-sensor-pod",
+      "name": "Submersible Sensor Pod",
+      "category": "Head / Sensor Pod",
+      "tier": "Small",
+      "description": "A pressure-sealed sensor housing for underwater surveying.",
+      "glyph": { "paths": ["M12 15q12-14 24 0v19H12z", "M17 23a7 7 0 1 0 14 0a7 7 0 1 0-14 0", "M12 34h24"] },
+      "characteristics": { "massKg": 8, "ports": 2, "form": "sealed-pod", "waterproof": true, "purposeTags": ["recon"] }
+    },
+    {
+      "id": "long-range-antenna-head",
+      "name": "Long-Range Antenna Head",
+      "category": "Head / Sensor Pod",
+      "tier": "Medium",
+      "description": "A tall housing with space for long-range signal equipment.",
+      "glyph": { "paths": ["M14 22h20v16H14z", "M24 22V7", "M15 10l9 6 9-6", "M19 29h10"] },
+      "characteristics": { "massKg": 10, "ports": 3, "form": "antenna-pod", "purposeTags": ["recon", "security"], "rotationDegrees": 270 }
+    },
+    {
+      "id": "sand-wheel-pair",
+      "name": "Wide Sand Wheel Pair",
+      "category": "Locomotion",
+      "tier": "Small",
+      "description": "Wide-rimmed wheels that spread a light droid's weight over loose sand.",
+      "glyph": { "paths": ["M5 13h13v23H5z", "M30 13h13v23H30z", "M18 24h12", "M9 17v15m25-15v15"] },
+      "characteristics": { "massKg": 16, "ports": 2, "speed": 6, "terrain": ["sand", "flat"], "pairCount": 2, "exclusiveWith": ["caterpillar-treads"] }
+    },
+    {
+      "id": "magnetic-wheel-pair",
+      "name": "Magnetic Wheel Pair",
+      "category": "Locomotion",
+      "tier": "Small",
+      "description": "Magnetized drive wheels for inspecting ferrous hulls and station surfaces.",
+      "glyph": { "paths": ["M6 12h11v24H6z", "M31 12h11v24H31z", "M17 24h14", "M20 10v6h8v-6"] },
+      "characteristics": { "massKg": 18, "ports": 2, "speed": 4, "powerDraw": 4, "pairCount": 2, "capabilities": ["magnetic-traction"] }
+    },
+    {
+      "id": "all-terrain-leg-pair",
+      "name": "All-Terrain Leg Pair",
+      "category": "Locomotion",
+      "tier": "Medium",
+      "description": "Reinforced legs with broad feet for crossing rubble and broken ground.",
+      "glyph": { "paths": ["M14 8h7v13l-6 8v10H6v-5h3V26l5-8z", "M27 8h7v10l5 8v8h3v5h-9V29l-6-8z"] },
+      "characteristics": { "massKg": 30, "ports": 2, "speed": 4, "terrain": ["rough", "sand"], "pairCount": 2, "loadCapacityKg": 140 }
+    },
+    {
+      "id": "quadruped-leg-set",
+      "name": "Quadruped Leg Set",
+      "category": "Locomotion",
+      "tier": "Medium",
+      "description": "Four articulated legs that prioritize stability while carrying awkward loads.",
+      "glyph": { "paths": ["M11 12h26v8H11z", "M14 20L7 38h7l5-18", "M29 20l5 18h7l-7-18", "M22 20v18m4-18v18"] },
+      "characteristics": { "massKg": 34, "ports": 4, "speed": 5, "terrain": ["rough", "flat"], "minimumSet": 4, "loadCapacityKg": 180 }
+    },
+    {
+      "id": "hexapod-leg-set",
+      "name": "Hexapod Leg Set",
+      "category": "Locomotion",
+      "tier": "Large / Heavy",
+      "description": "Six limbs maintain footing on steep slopes and unstable scrapyard piles.",
+      "glyph": { "paths": ["M18 13h12v22H18z", "M18 16L8 9l-4 5m14 10H6l-2 5m14 3L8 40", "M30 16l10-7 4 5M30 24h12l2 5M30 32l10 8"] },
+      "characteristics": { "massKg": 52, "ports": 6, "speed": 3, "terrain": ["rough", "climbing"], "minimumSet": 6, "sizeRequirement": "large" }
+    },
+    {
+      "id": "compact-track-pair",
+      "name": "Compact Track Pair",
+      "category": "Locomotion",
+      "tier": "Small",
+      "description": "Short twin tracks for service droids working in tight maintenance corridors.",
+      "glyph": { "paths": ["M8 10h10v29H8z", "M30 10h10v29H30z", "M18 24h12", "M11 15h4m-4 8h4m-4 8h4m18-16h4m-4 8h4m-4 8h4"] },
+      "characteristics": { "massKg": 20, "ports": 2, "speed": 3, "terrain": ["rough", "flat"], "pairCount": 2, "exclusiveWith": ["wheels", "sand-wheel-pair", "magnetic-wheel-pair"] }
+    },
+    {
+      "id": "heavy-mining-treads",
+      "name": "Heavy Mining Treads",
+      "category": "Locomotion",
+      "tier": "Large / Heavy",
+      "description": "Deep-cleated tracks for moving industrial droids through dust and rubble.",
+      "glyph": { "paths": ["M5 13h38v25H5z", "M11 19h26v13H11z", "M13 13v6m11-6v6m11-6v6", "M13 32v6m11-6v6m11-6v6"] },
+      "characteristics": { "massKg": 66, "ports": 4, "speed": 2, "terrain": ["sand", "rough"], "loadCapacityKg": 400, "sizeRequirement": "large" }
+    },
+    {
+      "id": "astromech-tripod-legs",
+      "name": "Retractable Tripod Leg Set",
+      "category": "Locomotion",
+      "tier": "Small",
+      "description": "Two side legs and a retractable center foot support a compact barrel-shaped chassis.",
+      "glyph": { "paths": ["M10 10h6v25H7v5h12", "M32 10h6v25h3v5H29", "M21 23h6v17h-6z", "M16 17h16"] },
+      "characteristics": { "massKg": 17, "ports": 3, "speed": 4, "minimumSet": 3, "compatibleChassis": ["astromech-barrel"], "retractable": true }
+    },
+    {
+      "id": "retractable-landing-feet",
+      "name": "Retractable Landing Feet",
+      "category": "Locomotion",
+      "tier": "Small",
+      "description": "Fold-out feet let a hovering body rest safely while conserving power.",
+      "glyph": { "paths": ["M13 10l11 14 11-14", "M24 24v13", "M24 24L9 37h10", "M24 24l15 13H29", "M19 40h10"] },
+      "characteristics": { "massKg": 5, "ports": 3, "speed": 0, "minimumSet": 3, "retractable": true, "capabilities": ["landing"] }
+    },
+    {
+      "id": "micro-repulsor",
+      "name": "Micro Repulsor",
+      "category": "Propulsion",
+      "tier": "Tiny",
+      "description": "A compact lift unit for tiny bodies with minimal payloads.",
+      "glyph": { "paths": ["M15 12h18l-3 13H18z", "M18 30l-2 7m8-7v10m6-10l2 7", "M21 17h6"] },
+      "characteristics": { "massKg": 2, "powerDraw": 4, "liftKg": 15, "capabilities": ["hovering"], "mount": "universal" }
+    },
+    {
+      "id": "scout-repulsor-ring",
+      "name": "Compact Repulsor Ring",
+      "category": "Propulsion",
+      "tier": "Small",
+      "description": "A circular lift assembly that keeps a compact, lightly loaded body aloft.",
+      "glyph": { "paths": ["M7 16h34v12H7z", "M13 20h22", "M14 33l-3 6m13-6v8m10-8l3 6"] },
+      "characteristics": { "massKg": 8, "ports": 1, "powerDraw": 10, "liftKg": 45, "capabilities": ["hovering"], "purposeTags": ["recon"] }
+    },
+    {
+      "id": "cargo-lift-array",
+      "name": "Cargo Lift Array",
+      "category": "Propulsion",
+      "tier": "Large / Heavy",
+      "description": "An industrial repulsor bank for heavy service droids and loaded cargo frames.",
+      "glyph": { "paths": ["M5 10h38v19H5z", "M11 16h8v7h-8zm18 0h8v7h-8z", "M12 34v7m12-7v7m12-7v7"] },
+      "characteristics": { "massKg": 42, "ports": 4, "powerDraw": 46, "liftKg": 350, "capabilities": ["hovering"], "sizeRequirement": "large" }
+    },
+    {
+      "id": "maneuvering-thruster-pair",
+      "name": "Maneuvering Thruster Pair",
+      "category": "Propulsion",
+      "tier": "Small",
+      "description": "Small directional thrusters for adjusting orientation during a flight maneuver.",
+      "glyph": { "paths": ["M8 10h10v19H8zm22 0h10v19H30z", "M10 34l3 7 3-7m16 0l3 7 3-7", "M18 19h12"] },
+      "characteristics": { "massKg": 7, "ports": 2, "powerDraw": 8, "liftKg": 0, "pairCount": 2, "capabilities": ["attitude-control"] }
+    },
+    {
+      "id": "aerial-thruster-pack",
+      "name": "Light Aerial Thruster Pack",
+      "category": "Propulsion",
+      "tier": "Medium",
+      "description": "A light flight pack suited to modest equipment loads.",
+      "glyph": { "paths": ["M15 8h18v23H15z", "M20 13h8v12h-8z", "M18 35l2 7m4-7v8m6-8l-2 7"] },
+      "characteristics": { "massKg": 18, "ports": 2, "powerDraw": 24, "liftKg": 70, "speed": 8, "capabilities": ["flight"] }
+    },
+    {
+      "id": "vacuum-maneuvering-pack",
+      "name": "Vacuum Maneuvering Pack",
+      "category": "Propulsion",
+      "tier": "Medium",
+      "description": "A directional maneuvering assembly for external repairs in zero gravity.",
+      "glyph": { "paths": ["M15 12h18v24H15z", "M15 17H7v5h8m18 4h8v5h-8", "M21 12V6h6v6m-6 24v6h6v-6"] },
+      "characteristics": { "massKg": 14, "ports": 2, "powerDraw": 12, "liftKg": 0, "environment": ["vacuum"], "capabilities": ["zero-gravity-maneuvering"] }
+    },
+    {
+      "id": "underwater-impeller-pair",
+      "name": "Underwater Impeller Pair",
+      "category": "Propulsion",
+      "tier": "Small",
+      "description": "Sealed water drives for a survey droid operating below the surface.",
+      "glyph": { "paths": ["M12 12a10 10 0 1 0 0 20a10 10 0 1 0 0-20m24 0a10 10 0 1 0 0 20a10 10 0 1 0 0-20", "M12 16v12m-6-6h12m18-6v12m-6-6h12"] },
+      "characteristics": { "massKg": 10, "ports": 2, "powerDraw": 9, "liftKg": 0, "speed": 5, "waterproof": true, "capabilities": ["swimming"] }
+    },
+    {
+      "id": "stabilizer-fin-array",
+      "name": "Stabilizer Fin Array",
+      "category": "Propulsion",
+      "tier": "Small",
+      "description": "Deployable fins help a flying frame stay steady without supplying lift.",
+      "glyph": { "paths": ["M21 10h6v29h-6z", "M21 17L6 34h15m6-17l15 17H27", "M24 5v5"] },
+      "characteristics": { "massKg": 4, "ports": 1, "powerDraw": 1, "liftKg": 0, "capabilities": ["flight-stability"], "retractable": true }
+    },
+    {
+      "id": "emergency-descent-unit",
+      "name": "Emergency Descent Unit",
+      "category": "Propulsion",
+      "tier": "Small",
+      "description": "A reserve braking module for controlled descent after a primary lift failure.",
+      "glyph": { "paths": ["M10 21q14-24 28 0z", "M10 21l14 17 14-17", "M24 21v17", "M19 38h10"] },
+      "characteristics": { "massKg": 6, "ports": 1, "powerDraw": 6, "liftKg": 0, "capabilities": ["controlled-descent"], "purposeTags": ["recon", "security"] }
+    },
+    {
+      "id": "precision-servo-hand",
+      "name": "Precision Servo Hand",
+      "category": "Manipulator",
+      "tier": "Small",
+      "description": "A dexterous hand for delicate controls, small tools, and fine component work.",
+      "glyph": { "paths": ["M14 23V12h4v11V7h5v16V9h5v14V14h5v17l-7 9h-9l-7-11v-6z"] },
+      "characteristics": { "massKg": 3, "ports": 1, "powerDraw": 2, "manipulation": 8, "mount": "standard-wrist", "capabilities": ["precision-handling"] }
+    },
+    {
+      "id": "telescoping-service-arm",
+      "name": "Telescoping Service Arm",
+      "category": "Manipulator",
+      "tier": "Small",
+      "description": "A retractable arm for reaching service panels beyond the main body.",
+      "glyph": { "paths": ["M7 19h10v10H7zm10 3h12v4H17m12-6h8v8h-8", "M37 20l5-5m-5 13l5 5"] },
+      "characteristics": { "massKg": 6, "ports": 1, "powerDraw": 2, "manipulation": 4, "reachM": 1.2, "retractable": true }
+    },
+    {
+      "id": "magnetic-gripper",
+      "name": "Magnetic Gripper",
+      "category": "Manipulator",
+      "tier": "Small",
+      "description": "An electromagnetic pickup for sorting metal plates and loose scrap.",
+      "glyph": { "paths": ["M15 9h18v8H15z", "M20 17v9h8v-9", "M12 26h24v11H12z", "M17 31h14"] },
+      "characteristics": { "massKg": 8, "ports": 1, "powerDraw": 5, "manipulation": 5, "capabilities": ["magnetic-grip"], "loadCapacityKg": 45 }
+    },
+    {
+      "id": "vacuum-suction-gripper",
+      "name": "Suction Gripper",
+      "category": "Manipulator",
+      "tier": "Small",
+      "description": "A soft pickup attachment for moving smooth panels without scratching them.",
+      "glyph": { "paths": ["M20 8h8v17h-8z", "M16 25h16l8 12H8z", "M8 37h32", "M24 25v8"] },
+      "characteristics": { "massKg": 4, "ports": 1, "powerDraw": 3, "manipulation": 3, "capabilities": ["panel-handling"], "requiresAtmosphere": true }
+    },
+    {
+      "id": "cargo-fork-arm",
+      "name": "Cargo Fork Arm",
+      "category": "Manipulator",
+      "tier": "Large / Heavy",
+      "description": "A heavy lifting attachment for pallets, supply crates, and salvage containers.",
+      "glyph": { "paths": ["M12 8h9v23h21v7H12z", "M21 19h15v6H21", "M28 31v7m8-7v7"] },
+      "characteristics": { "massKg": 35, "ports": 2, "powerDraw": 8, "manipulation": 6, "loadCapacityKg": 200, "sizeRequirement": "large" }
+    },
+    {
+      "id": "fine-instrument-arm",
+      "name": "Fine Instrument Arm",
+      "category": "Manipulator",
+      "tier": "Tiny",
+      "description": "A miniature articulated arm for handling diagnostic probes and tiny fittings.",
+      "glyph": { "paths": ["M9 35l10-13 9 2 9-13", "M7 33l4 4m6-17l4 4m5-2l4 4", "M34 9l6 4"] },
+      "characteristics": { "massKg": 1, "powerDraw": 1, "manipulation": 7, "mount": "universal", "capabilities": ["precision-handling"] }
+    },
+    {
+      "id": "articulated-tool-boom",
+      "name": "Articulated Tool Boom",
+      "category": "Manipulator",
+      "tier": "Medium",
+      "description": "A braced tool mount for positioning equipment around large repair jobs.",
+      "glyph": { "paths": ["M7 36h12v6H7z", "M13 36V17l15-9 12 14-5 5-9-10-7 5v14", "M35 27v9h7"] },
+      "characteristics": { "massKg": 19, "ports": 2, "powerDraw": 5, "manipulation": 6, "reachM": 2.5, "endpoints": ["standard-tool"] }
+    },
+    {
+      "id": "humanoid-hand-pair",
+      "name": "Humanoid Hand Pair",
+      "category": "Manipulator",
+      "tier": "Small",
+      "description": "Matched grasping hands for standard humanoid wrists and everyday controls.",
+      "glyph": { "paths": ["M7 12v17l5 8h6l4-8V12m-10 0v12m5-12v12", "M27 12v17l5 8h6l4-8V12m-10 0v12m5-12v12"] },
+      "characteristics": { "massKg": 5, "ports": 2, "powerDraw": 2, "manipulation": 6, "pairCount": 2, "mount": "standard-wrist" }
+    },
+    {
+      "id": "salvage-sorting-claw",
+      "name": "Salvage Sorting Claw",
+      "category": "Manipulator",
+      "tier": "Medium",
+      "description": "A three-pronged claw for sifting mixed scrap without a full industrial loader.",
+      "glyph": { "paths": ["M20 7h8v16h-8z", "M20 23L8 31l4 9 8-7m8-10l12 8-4 9-8-7", "M24 23v17"] },
+      "characteristics": { "massKg": 15, "ports": 1, "powerDraw": 4, "manipulation": 5, "capabilities": ["scrap-sorting"], "loadCapacityKg": 60 }
+    },
+    {
+      "id": "language-processor",
+      "name": "Language Processor",
+      "category": "Equipment",
+      "tier": "Tiny",
+      "description": "A dedicated processing module for interpreting speech and translating dialects.",
+      "glyph": { "paths": ["M10 9h28v24H24l-8 7v-7h-6z", "M16 16h16m-16 6h12m-12 6h8"] },
+      "characteristics": { "massKg": 1, "powerDraw": 2, "mount": "universal", "capabilities": ["translation", "language-processing"], "purposeTags": ["protocol"] }
+    },
+    {
+      "id": "long-range-scanner",
+      "name": "Long-Range Scanner",
+      "category": "Equipment",
+      "tier": "Medium",
+      "description": "A directional scanner for mapping distant terrain and identifying large signatures.",
+      "glyph": { "paths": ["M11 11q0 23 25 25z", "M21 25l-8 15m-4 0h15", "M28 10q8 1 10 9m-6-14q11 2 12 14"] },
+      "characteristics": { "massKg": 12, "ports": 1, "powerDraw": 10, "rangeM": 6000, "capabilities": ["long-range-scanning"], "purposeTags": ["recon"] }
+    },
+    {
+      "id": "thermal-imager",
+      "name": "Thermal Imager",
+      "category": "Equipment",
+      "tier": "Small",
+      "description": "A sensor that distinguishes heat patterns in darkness and dusty air.",
+      "glyph": { "paths": ["M8 15h32v23H8z", "M17 15v-5h14v5", "M16 31q-4-4 0-8m8 8q-4-4 0-8m8 8q-4-4 0-8"] },
+      "characteristics": { "massKg": 3, "ports": 1, "powerDraw": 3, "rangeM": 800, "capabilities": ["thermal-vision"], "purposeTags": ["recon", "security"] }
+    },
+    {
+      "id": "life-form-scanner",
+      "name": "Life-Form Scanner",
+      "category": "Equipment",
+      "tier": "Small",
+      "description": "A biological signature scanner for surveys and search-and-rescue assignments.",
+      "glyph": { "paths": ["M8 10h32v28H8z", "M12 25h6l4-8 5 15 4-7h5", "M15 42h18"] },
+      "characteristics": { "massKg": 5, "ports": 1, "powerDraw": 5, "rangeM": 400, "capabilities": ["life-form-detection"], "purposeTags": ["recon", "security"] }
+    },
+    {
+      "id": "holographic-projector",
+      "name": "Holographic Projector",
+      "category": "Equipment",
+      "tier": "Tiny",
+      "description": "A miniature projector for displaying stored messages, diagrams, and navigation aids.",
+      "glyph": { "paths": ["M12 34h24v7H12z", "M16 29l8-20 8 20", "M18 21h12m-9-7h6"] },
+      "characteristics": { "massKg": 1, "powerDraw": 2, "mount": "universal", "capabilities": ["holographic-display"], "purposeTags": ["astromech", "protocol"] }
+    },
+    {
+      "id": "repair-diagnostic-probe",
+      "name": "Repair Diagnostic Probe",
+      "category": "Equipment",
+      "tier": "Tiny",
+      "description": "A compact test probe for identifying faults in droid and starship systems.",
+      "glyph": { "paths": ["M10 11h20v21H10z", "M14 16h12v8H14z", "M30 25h8v12m-3 0h6", "M16 32v8h8v-8"] },
+      "characteristics": { "massKg": 1, "powerDraw": 1, "mount": "universal", "capabilities": ["diagnostics", "repair"], "purposeTags": ["astromech", "labor"] }
+    },
+    {
+      "id": "mining-drill",
+      "name": "Industrial Mining Drill",
+      "category": "Equipment",
+      "tier": "Large / Heavy",
+      "description": "A bulky extraction attachment for industrial frames working rock and buried salvage.",
+      "glyph": { "paths": ["M7 16h15v17H7z", "M22 18l19 7-19 6", "M27 20v10m5-8v6m5-4v2", "M11 33v7h7v-7"] },
+      "characteristics": { "massKg": 44, "ports": 3, "powerDraw": 22, "sizeRequirement": "large", "capabilities": ["drilling", "excavation"], "purposeTags": ["labor"] }
+    },
+    {
+      "id": "compact-reactor",
+      "name": "Compact Reactor",
+      "category": "Equipment",
+      "tier": "Small",
+      "description": "A modest power source for lightweight service droids with basic utility modules.",
+      "glyph": { "paths": ["M14 8h20v32H14z", "M19 5h10m-5 10l-5 10h10l-5 10", "M10 15h4m20 0h4m-28 18h4m20 0h4"] },
+      "characteristics": { "massKg": 9, "ports": 1, "powerOutput": 30, "mount": "standard", "capabilities": ["power-generation"] }
+    },
+    {
+      "id": "industrial-reactor",
+      "name": "Industrial Reactor",
+      "category": "Equipment",
+      "tier": "Large / Heavy",
+      "description": "A heavy-duty power module for large droids carrying demanding industrial equipment.",
+      "glyph": { "paths": ["M10 9h28v31H10z", "M16 15h16v19H16z", "M26 17l-6 9h8l-6 7", "M6 15h4m28 0h4M6 33h4m28 0h4"] },
+      "characteristics": { "massKg": 28, "ports": 3, "powerOutput": 120, "sizeRequirement": "large", "capabilities": ["power-generation"], "purposeTags": ["labor", "battle"] }
+    },
+    {
+      "id": "holdout-blaster",
+      "name": "Holdout Blaster",
+      "category": "Armament",
+      "tier": "Small",
+      "description": "A low-output defensive blaster that fits compact standard mounts.",
+      "glyph": { "paths": ["M8 17h27v10H8z", "M35 20h7v4h-7", "M14 27l-3 11h8l3-11", "M12 21h6"] },
+      "characteristics": { "massKg": 4, "ports": 1, "powerDraw": 5, "firepower": 2, "capabilities": ["anti-personnel"], "mount": "standard" }
+    },
+    {
+      "id": "wrist-blaster",
+      "name": "Wrist Blaster",
+      "category": "Armament",
+      "tier": "Small",
+      "description": "A light integrated blaster that leaves a humanoid hand available for other tasks.",
+      "glyph": { "paths": ["M8 19h20v13H8z", "M28 21h14v7H28", "M13 14v5m10-5v5", "M12 24h10"] },
+      "characteristics": { "massKg": 5, "ports": 1, "powerDraw": 6, "firepower": 3, "mount": "standard-wrist", "capabilities": ["anti-personnel"] }
+    },
+    {
+      "id": "ion-blaster",
+      "name": "Ion Blaster",
+      "category": "Armament",
+      "tier": "Medium",
+      "description": "A specialized fictional ion projector for disabling hostile droid systems.",
+      "glyph": { "paths": ["M6 18h24v13H6z", "M30 21h12v7H30", "M13 12v6m6-6v6m6-6v6", "M13 31v7h8v-7"] },
+      "characteristics": { "massKg": 16, "ports": 1, "powerDraw": 16, "firepower": 5, "capabilities": ["ion", "anti-droid"], "mount": "standard" }
+    },
+    {
+      "id": "stun-projector",
+      "name": "Stun Projector",
+      "category": "Armament",
+      "tier": "Small",
+      "description": "A short-range stun module for non-lethal encounters.",
+      "glyph": { "paths": ["M6 18h19v12H6z", "M25 21h7v6h-7", "M36 17q8 7 0 14", "M12 30v8h7v-8"] },
+      "characteristics": { "massKg": 6, "ports": 1, "powerDraw": 7, "firepower": 2, "capabilities": ["stun", "anti-personnel"], "purposeTags": ["security"] }
+    },
+    {
+      "id": "rotary-blaster",
+      "name": "Rotary Blaster",
+      "category": "Armament",
+      "tier": "Large / Heavy",
+      "description": "A bulky sustained-fire module requiring a heavy-rated ground-based frame.",
+      "glyph": { "paths": ["M5 15h14v20H5z", "M19 17h23v5H19m0 6h23v5H19", "M25 17v16m11-16v16", "M10 35v6h8"] },
+      "characteristics": { "massKg": 39, "ports": 3, "powerDraw": 30, "firepower": 9, "capabilities": ["anti-personnel"], "sizeRequirement": "large", "incompatibleWith": ["flight"] }
+    },
+    {
+      "id": "light-ion-cannon",
+      "name": "Light Ion Cannon",
+      "category": "Armament",
+      "tier": "Medium",
+      "description": "A mounted ion module for countering mechanical opponents.",
+      "glyph": { "paths": ["M6 17h23v15H6z", "M29 20h14v9H29", "M12 12v5m7-5v5m7-5v5", "M15 32v8h10v-8"] },
+      "characteristics": { "massKg": 23, "ports": 2, "powerDraw": 22, "firepower": 7, "capabilities": ["ion", "anti-droid"], "mount": "heavy-rated" }
+    },
+    {
+      "id": "electrostaff",
+      "name": "Electrostaff",
+      "category": "Armament",
+      "tier": "Medium",
+      "description": "A close-range energy staff carried by specialized guard droids.",
+      "glyph": { "paths": ["M10 38L38 10", "M6 32l10 10m16-36l10 10", "M18 25l5 5m2-12l5 5", "M7 38l3 3m28-34l3 3"] },
+      "characteristics": { "massKg": 10, "powerDraw": 5, "firepower": 4, "mount": "hand", "capabilities": ["stun", "melee"], "purposeTags": ["security", "battle"] }
+    },
+    {
+      "id": "retractable-blaster-turret",
+      "name": "Retractable Blaster Turret",
+      "category": "Armament",
+      "tier": "Medium",
+      "description": "A concealed defensive turret that retracts into a compatible equipment bay.",
+      "glyph": { "paths": ["M10 29h28v11H10z", "M17 29V17h14v12", "M31 19h12v6H31", "M22 17V9h5v8"] },
+      "characteristics": { "massKg": 14, "ports": 2, "powerDraw": 12, "firepower": 5, "retractable": true, "capabilities": ["anti-personnel"], "purposeTags": ["security"] }
+    },
+    {
+      "id": "twin-light-laser",
+      "name": "Twin Light Laser Mount",
+      "category": "Armament",
+      "tier": "Medium",
+      "description": "A paired light-laser assembly for balanced patrol and skirmisher loadouts.",
+      "glyph": { "paths": ["M6 13h28v7H6zm0 15h28v7H6z", "M34 15h9v3h-9m0 12h9v3h-9", "M16 20v8h10v-8"] },
+      "characteristics": { "massKg": 17, "ports": 2, "powerDraw": 16, "firepower": 6, "capabilities": ["anti-personnel"], "mount": "standard" }
+    },
+    {
+      "id": "dust-seal-kit",
+      "name": "Dust Seal Kit",
+      "category": "Defense",
+      "tier": "Tiny",
+      "description": "Flexible seals keep fine desert grit away from small internal assemblies.",
+      "glyph": { "paths": ["M12 12h24v24H12z", "M17 17h14v14H17z", "M6 17h2m-2 7h2m-2 7h2m32-14h2m-2 7h2m-2 7h2"] },
+      "characteristics": { "massKg": 0.5, "mount": "universal", "armor": 0, "capabilities": ["dust-protection"], "environment": ["desert"] }
+    },
+    {
+      "id": "heat-resistant-plating",
+      "name": "Heat-Resistant Plating",
+      "category": "Defense",
+      "tier": "Small",
+      "description": "Insulated external panels for service in hot engine bays and desert conditions.",
+      "glyph": { "paths": ["M11 15h26v25H11z", "M16 34h16", "M17 7q-4 4 0 8m7-8q-4 4 0 8m7-8q-4 4 0 8"] },
+      "characteristics": { "massKg": 9, "ports": 1, "armor": 2, "speedPenalty": 0, "capabilities": ["heat-resistance"], "mount": "standard" }
+    },
+    {
+      "id": "durasteel-plating",
+      "name": "Durasteel Plating",
+      "category": "Defense",
+      "tier": "Medium",
+      "description": "General-purpose protective plates balancing durability and weight.",
+      "glyph": { "paths": ["M10 10h28v28H10z", "M16 16h16v16H16z", "M10 10l6 6m16 0l6-6M10 38l6-6m16 0l6 6"] },
+      "characteristics": { "massKg": 22, "ports": 2, "armor": 5, "speedPenalty": 1, "material": "durasteel", "mount": "standard" }
+    },
+    {
+      "id": "plastoid-shell-panels",
+      "name": "Plastoid Shell Panels",
+      "category": "Defense",
+      "tier": "Small",
+      "description": "Light molded panels that cover exposed wiring without burdening a small frame.",
+      "glyph": { "paths": ["M10 12l12-4v31l-12-5zm16-4l12 4v22l-12 5z", "M14 18l4-1m12 0l4 1", "M14 28l4 1m12 0l4-1"] },
+      "characteristics": { "massKg": 6, "ports": 1, "armor": 2, "speedPenalty": 0, "material": "plastoid", "mount": "standard" }
+    },
+    {
+      "id": "doonium-reinforcement",
+      "name": "Doonium Reinforcement",
+      "category": "Defense",
+      "tier": "Large / Heavy",
+      "description": "Dense reinforcement plates for ground droids that can spare substantial carrying capacity.",
+      "glyph": { "paths": ["M8 9h32v31H8z", "M14 15h20v19H14z", "M19 15v19m10-19v19", "M8 24h32"] },
+      "characteristics": { "massKg": 54, "ports": 3, "armor": 10, "speedPenalty": 4, "material": "doonium", "sizeRequirement": "large" }
+    },
+    {
+      "id": "compact-shield-emitter",
+      "name": "Compact Shield Emitter",
+      "category": "Defense",
+      "tier": "Small",
+      "description": "A light shield projector for small patrol droids with limited reserve power.",
+      "glyph": { "paths": ["M24 8l12 5v11q-2 9-12 15-10-6-12-15V13z", "M19 20h10v10H19z", "M24 15v5"] },
+      "characteristics": { "massKg": 8, "ports": 1, "powerDraw": 10, "armor": 3, "weaponPortsConsumed": 1, "mount": "standard" }
+    },
+    {
+      "id": "heavy-deflector-array",
+      "name": "Heavy Deflector Array",
+      "category": "Defense",
+      "tier": "Large / Heavy",
+      "description": "A high-demand shield array for large frames with substantial power and mounting capacity.",
+      "glyph": { "paths": ["M24 5l18 8v11q-3 13-18 20Q9 37 6 24V13z", "M24 13l10 5v7q-2 7-10 12-8-5-10-12v-7z", "M24 18v13"] },
+      "characteristics": { "massKg": 33, "ports": 3, "powerDraw": 34, "armor": 9, "weaponPortsConsumed": 2, "sizeRequirement": "large" }
+    },
+    {
+      "id": "sealed-joint-covers",
+      "name": "Sealed Joint Covers",
+      "category": "Defense",
+      "tier": "Small",
+      "description": "Protective joint sleeves reduce water and dust ingress around moving limbs.",
+      "glyph": { "paths": ["M12 8h24v10H12zm0 22h24v10H12z", "M16 18v12m16-12v12", "M12 22h24m-24 4h24"] },
+      "characteristics": { "massKg": 4, "ports": 1, "armor": 1, "speedPenalty": 0, "waterproof": true, "capabilities": ["joint-protection", "dust-protection"] }
+    },
+    {
+      "id": "retractable-guard-plate",
+      "name": "Retractable Guard Plate",
+      "category": "Defense",
+      "tier": "Medium",
+      "description": "A deployable plate that protects one side of a compatible medium frame.",
+      "glyph": { "paths": ["M12 8h24v24l-12 9-12-9z", "M18 8v20l6 5 6-5V8", "M8 14h4m24 0h4"] },
+      "characteristics": { "massKg": 16, "ports": 2, "powerDraw": 2, "armor": 4, "speedPenalty": 1, "retractable": true, "mount": "standard" }
+    }
+  ]
+}
