@@ -1,5 +1,5 @@
 import type { Part } from "../shared/catalog.js";
-import { validateAssembly } from "../shared/assembly.js";
+import { validateAssembly } from "../shared/assembly/index.js";
 
 const partTransferType = "application/x-scrap-droidsmith-part";
 

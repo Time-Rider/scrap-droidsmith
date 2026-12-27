@@ -10,6 +10,7 @@ import {
   type DroidArchetype,
 } from "../shared/archetypes.js";
 import { initializeWorkbench } from "./workbench.js";
+import { providesMovement } from "../shared/assembly/index.js";
 import "./style.css";
 
 const root = document.querySelector<HTMLDivElement>("#app");
@@ -68,13 +69,23 @@ function renderPartCard(part: Part, index = 0, draggable = false): string {
   const glyph = draggable
     ? `<button type="button" class="part-glyph part-add" aria-label="Add ${escapeHtml(part.name)} to workbench" title="Add to workbench">${renderGlyph(part)}</button>`
     : `<div class="part-glyph">${renderGlyph(part)}</div>`;
+  const required = part.category === "Chassis" || part.category === "Head / Sensor Pod";
+  const movement = providesMovement(part);
+  const requirementLabel = required ? "Required" : movement ? "Required option" : "Optional";
+  const requirementTitle = part.category === "Chassis"
+    ? "Choose exactly one chassis for the base assembly."
+    : part.category === "Head / Sensor Pod"
+      ? "Choose exactly one head / sensor pod for every body shape."
+      : movement
+        ? "Choose at least one movement-capable locomotion or propulsion part; these are alternatives."
+        : "Optional for the base assembly; specific roles may require this type of equipment.";
 
   return `
     <article class="part-card"${draggable ? ` draggable="true" data-part-id="${escapeHtml(part.id)}"` : ""} style="--card-index: ${index}">
       <div class="part-card__top">
         ${glyph}
         <div class="part-badges">
-          <span class="requirement-badge${part.category === "Chassis" ? " requirement-badge--required" : ""}" title="${part.category === "Chassis" ? "Choose exactly one chassis for the base assembly." : part.category === "Head / Sensor Pod" ? "Required for humanoid chassis; optional for other body shapes. Choose at most one head / sensor pod." : "Optional for the base assembly; specific roles may require this type of equipment."}">${part.category === "Chassis" ? "Required" : "Optional"}</span>
+          <span class="requirement-badge${required ? " requirement-badge--required" : ""}" title="${escapeHtml(requirementTitle)}">${requirementLabel}</span>
           <span class="tier-badge">${escapeHtml(part.tier)}</span>
         </div>
       </div>
